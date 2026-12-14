@@ -6,15 +6,19 @@ function toggleMenu() {
   icon.classList.toggle("open");
 }
 
-window.addEventListener("pageshow", () => {
-  const navigation = performance.getEntriesByType("navigation")[0];
-  if (navigation?.type !== "reload") return;
+const contactForm = document.querySelector("#contact-form");
 
-  history.replaceState(null, "", location.pathname + location.search);
-  document.documentElement.style.scrollBehavior = "auto";
-  window.scrollTo(0, 0);
+contactForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-  requestAnimationFrame(() => {
-    document.documentElement.style.scrollBehavior = "";
-  });
+  const formData = new FormData(contactForm);
+  const name = formData.get("name");
+  const message = formData.get("message");
+  const subject = `Portfolio contact from ${name}`;
+  const body = `Name: ${name}\n\nMessage:\n${message}`;
+  const mailtoUrl =
+    `mailto:sudanmd2002@gmail.com?subject=${encodeURIComponent(subject)}` +
+    `&body=${encodeURIComponent(body)}`;
+
+  window.location.href = mailtoUrl;
 });
